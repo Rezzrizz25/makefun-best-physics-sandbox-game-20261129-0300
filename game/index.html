@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — a physics sandbox</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">🧱 <strong>Tumbleworks</strong> <span class="tag">physics sandbox</span></div>
+  <div id="toolbar" role="toolbar" aria-label="Build tools"></div>
+  <div id="presets" role="toolbar" aria-label="Presets"></div>
+</header>
+<div id="controlbar">
+  <label>Gravity <input id="gravity" type="range" min="-20" max="30" value="10" step="1"> <span id="gravityVal">1.0g</span></label>
+  <button id="flipGravity" title="Flip gravity (F)">⇅ Flip gravity</button>
+  <button id="windLeft" title="Wind gust from the right">💨 Wind ◀</button>
+  <button id="windRight" title="Wind gust from the left">Wind ▶ 💨</button>
+  <button id="pauseBtn" title="Pause (Space)">⏸ Pause</button>
+  <button id="slowmoBtn" title="Slow motion (S)">🐢 Slow-mo</button>
+  <button id="clearBtn" title="Clear all (C)">🗑 Clear</button>
+  <button id="resetBtn" title="Reset scene (R)">↺ Reset</button>
+  <button id="helpBtn" title="Help (H)">? Help</button>
+  <span id="stats" aria-live="polite"></span>
+</div>
+<main id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="Tumbleworks physics sandbox: build with planks, balls and sand, then knock it all down"></canvas>
+  <div id="titleCard">
+    <h1>TUMBLEWORKS</h1>
+    <p>Build it. Wobble it. Wreck it.</p>
+    <p class="sub">A physics sandbox — towers, bridges, dominoes, sand and explosions.<br>Pick a tool, click to build, grab and throw anything.</p>
+    <button id="startBtn">▶ Start building</button>
+    <p class="hint">Keys: 1–9 tools · G grab · Space pause · S slow-mo · F flip gravity · C clear · R reset · H help</p>
+  </div>
+  <div id="helpCard" hidden>
+    <h2>How to play</h2>
+    <ul>
+      <li><b>Ball / Box / Plank / Bouncy / Steel / Sand</b> — click or drag in the scene to spawn. Drag to throw.</li>
+      <li><b>Grab (G)</b> — drag any body with a spring, fling it to throw.</li>
+      <li><b>Pin</b> — click a body, then click a second body or the sky to bolt them together. Planks pinned end-to-end make bridges and cranes.</li>
+      <li><b>Erase</b> — click a body to remove it. <b>Boom</b> — click to detonate a radial blast.</li>
+      <li><b>Presets</b> — drop a Tower, Bridge, Domino run, Pyramid or a Wrecking Ball on a chain.</li>
+      <li><b>Materials matter:</b> wood is light, steel is heavy, rubber bounces, glass shatters, sand piles into heaps.</li>
+      <li>Watch the <b>Chaos meter</b> and <b>Structure integrity</b> — a tower at 100% is still standing. Probably.</li>
+    </ul>
+    <button id="closeHelp">Got it</button>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</main>
+<footer id="statusbar">
+  <span id="chaos">Chaos 0%</span>
+  <span id="integrity">Structure integrity —</span>
+  <span id="fps">60 FPS</span>
+  <span id="objects">0 objects</span>
+  <span class="credit">Tumbleworks — an original physics sandbox. No network, no tracking.</span>
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
